@@ -16,7 +16,10 @@ def check(text):
     words = text.split()
     assert 1 <= len(text) <= 180, len(text)
     assert len(words) <= 25, len(words)
-    assert text.rstrip().endswith("\u2606")
+    # The rating is the punchline, so guard its exact shape:
+    # four filled stars, then the one the sneeze cost us.
+    assert text.endswith("\u2605\u2605\u2605\u2605\u2606")
+    assert text.count("\u2605") == 4
     return text
 
 
